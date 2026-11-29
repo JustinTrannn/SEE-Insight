@@ -126,3 +126,11 @@ Miriam, PhD student, is talking about LLM projects
 - Turned BGR image into grayscale image in the 03_ipynb
 - Met with Dr. Colbry about this project. He said to note include more image data because committing adds the whole image to the history which adds up in memory. He also said to take a look at the guidelines for a Git Repo and one of his own tutorials on how to use Git.
 - I should look into using .gitignore
+
+## 11/23/2026
+- Gave an update about my project
+- Dr. Colbry said I should think about some sort of voting system that decides which line divider is best fit
+- HEC voting algorithm
+
+## 11/29/2026
+- Looking into a HEC voting algorithm
