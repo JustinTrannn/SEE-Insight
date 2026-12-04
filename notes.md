@@ -116,21 +116,24 @@ Miriam, PhD student, is talking about LLM projects
 - One concern I still have is whether the HSV thresholds and other parameters will work consistently across images with different lighting and backgrounds.
 
 ## 11/8/2026
-- Decided to crop the final image of the petri dish.
-- Created a new folder in the data folder called raw. It's made specifically for the raw images
-- Created a new folder in the data folder called segmented. It's made for the segmented petri dishes
-- Coded the segmented petri dish images to automatically save to the segmented folder
+- I decided to crop the final image around the Petri dish. For the next part of the project, I want to work with just the dish and the lines inside it.
+- I created two folders, data/raw for the original images and data/segmented for the segmented dishes. I updated my code so it automatically saves the segmented images to data/segmented.
+- Keeping both versions gives me a way to check my work. If part of a dish looks cut off in the segmented image, I can pull up the original and see where the edge should be.
+- Next I will compare a saved image with its original and check that the crop keeps the entire rim of the dish.
 
 ## 11/11/2026
-- Created 03_quandrant_segmentation notebook which will hopefully be able to sucessfully divide a petri dish into four parts
-- Turned BGR image into grayscale image in the 03_ipynb
-- Met with Dr. Colbry about this project. He said to note include more image data because committing adds the whole image to the history which adds up in memory. He also said to take a look at the guidelines for a Git Repo and one of his own tutorials on how to use Git.
-- I should look into using .gitignore
+- I created 03_quandrant_segmentation to work on dividing each dish into four quadrants. My first step was converting a plate image from BGR to grayscale so I could look at how much the divider lines stand out from the rest of the dish.
+- I met with Dr. Colbry about the project. He explained that committing images to Git keeps them in the repository’s history, which can take up a lot of space as I add more plates. He suggested reviewing the Git repository guidelines and his Git tutorial.
+- The grayscale image gives me a starting point. The part I still need to figure out is how to get the notebook to identify the same two dividers I can see when I look at the plate.
+- I need to review the guidelines and tutorial, then look into using .gitignore for new image files. In the notebook, check whether I can still see both dividers after the grayscale conversion.
 
 ## 11/23/2026
-- Gave an update about my project
-- Dr. Colbry said I should think about some sort of voting system that decides which line divider is best fit
-- HEC voting algorithm
+- I gave Dr. Colbry an update on my quadrant segmentation work. He suggested using a voting system to decide which line best fits a divider. I wrote down “HEC voting algorithm” as something to look into.
+- What I took away from the conversation: I had been thinking mostly about how to find lines in the image. His suggestion got me thinking about what happens if the code finds several possible lines. I need a way to decide which two actually divide the dish, since those are the lines I’ll use to assign colonies to quadrants.
+- Follow-up started 11/29: I began looking into the voting approach and found an OpenCV line-detection example to revisit.
+- I will figure out what counts as a vote for a line and how I could check whether the highest-scoring lines match the dividers I see.
 
 ## 11/29/2026
-- Looking into a HEC voting algorithm
+- I continued looking into the HEC voting idea and saved a Stack Overflow thread about detecting and drawing lines in OpenCV. I want to revisit it when I’m ready to draw the possible dividers over one of my own plate images. OpenCV line-detection thread
+- If I can locate both dividers, I can use them to define the four quadrants. For example, once I know which side of each line a colony falls on, I can tell which quadrant it belongs to. The question I still have is how closely the detected lines will follow the actual dividers.
+- My next step is to try the line-detection example on one segmented plate, draw the lines over the image, and compare them with the dividers I can see. That should help me decide what I need the voting method to do.
