@@ -134,3 +134,6 @@ Miriam, PhD student, is talking about LLM projects
 
 ## 11/29/2026
 - Looking into a HEC voting algorithm
+- https://stackoverflow.com/questions/45322630/how-to-detect-lines-in-opencv
+- This stackoverflow thread is something to take a look at later. It shows how to draw out the lines
+- I think if I find the lines, I can get each quadrant relative to the lines
